@@ -1,0 +1,32 @@
+-- Création de la base de données
+CREATE DATABASE IF NOT EXISTS AgenceVoyage;
+USE AgenceVoyage;
+
+-- Création de la table CLIENT
+CREATE TABLE CLIENT (
+    idClient INT AUTO_INCREMENT PRIMARY KEY,
+    NomComplet VARCHAR(100) NOT NULL,
+    telephone VARCHAR(20),
+    adresseEmail VARCHAR(100),
+    Nombreplaces INT DEFAULT 1,
+    CodeConfirmation VARCHAR(50)
+);
+
+-- Création de la table VOYAGE
+CREATE TABLE VOYAGE (
+    idVoyage INT AUTO_INCREMENT PRIMARY KEY,
+    classeBus VARCHAR(50),
+    dateVoyage DATE,
+    heureVoyage TIME,
+    immatriculationBus VARCHAR(20)
+);
+
+-- Création de la table de relation RESERVER (Table d'association)
+CREATE TABLE RESERVER (
+    idClient INT,
+    idVoyage INT,
+    dateReservation DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (idClient, idVoyage),
+    FOREIGN KEY (idClient) REFERENCES CLIENT(idClient) ON DELETE CASCADE,
+    FOREIGN KEY (idVoyage) REFERENCES VOYAGE(idVoyage) ON DELETE CASCADE
+);
